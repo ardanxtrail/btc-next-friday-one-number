@@ -36,8 +36,10 @@ assert 1 <= len(TEXT) <= 160 and TEXT.strip(), "text must be 1-160 non-blank cha
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    data = TEXT.encode("utf-8")
+    assert 1 <= len(data) <= 160
+    with open(os.path.join(out_dir, "entry.txt"), "wb") as f:
+        f.write(data)
 
 
 if __name__ == "__main__":
